@@ -1,0 +1,10 @@
+** ** ** ** * <遇到的问题>
+    前段时间看到同事发了一段关于基于spring开发的注意事项,让我对spring的事务重视起来,他说:spring事务配置在ApplicationContext.xml(应用程序配置文件)中,且事务相关的Service在ApplicationContext和Springmvc-Context.xml(Springmvc配置文件)中都有配置的时候,会导致事务失败。
+** ** ** ** * <怎么解决的>
+    对此，我查询了一下相关资料：http://www.jb51.net/article/70816.htm。  在这里我对其文章提供的方法做简要说明。文章提供的方法主要分为一下几个步骤：
+   1. Controller只在Springmvc-context.xml中进行扫描,不在ApplicationContext.xml中进行扫描;
+   2. Service在ApplicationContext.xml中进行扫描,不在Springmvc-context.xml中进行扫描;
+   3. 在此之后再进行事务的配置,就能使spring事务的配置,就能保证事务正常工作了。
+    当然，具体事务是配置在ApplicationContext.xml里面还是配置在Springmvc-context.xml里面,我还没有具体实验过。待以后具体实验后，我会继续更新文章。
+** ** ** ** * <接下来应该做什么>
+    后续的内容将包括上面所说的实验,以及官方文档中相关的说明。
